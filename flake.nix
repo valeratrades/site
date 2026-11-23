@@ -51,10 +51,11 @@
           # [target.wasm32-unknown-unknown.dependencies] in Cargo.toml.
           targets."wasm32-unknown-unknown".rustflags = [ "--cfg" ''getrandom_backend="wasm_js"'' ];
         };
+        oldestSupportedVersion = "nightly-${v_flakes.rs.nightly_version}";
         github = v_flakes.github {
           inherit pkgs pname rs;
           enable = true;
-          lastSupportedVersion = "nightly-${v_flakes.rs.nightly_version}";
+          inherit oldestSupportedVersion;
           containerRelease = { registry = "ghcr.io/valeratrades"; };
           jobs.default = true;
           lfs = true;
@@ -67,7 +68,7 @@
         readme = v_flakes.readme-fw {
           inherit pkgs pname;
           defaults = true;
-          lastSupportedVersion = "nightly-1.92";
+          inherit oldestSupportedVersion;
           rootDir = ./.;
           badges = [ "msrv" "loc" "ci" ];
         };
